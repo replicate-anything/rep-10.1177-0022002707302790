@@ -3,8 +3,13 @@
 # Study repo: https://github.com/replicate-anything/rep-10.1177-0022002707302790
 
 make_tab_2 <- function(data) {
-  outcomes <- jcr_outcomes()
-  labels <- jcr_outcome_labels()
+  outcomes <- c("DELINKED", "EMPLOY", "DEMBELIEF", "ACCEPTED")
+  labels <- c(
+    DELINKED = "Delinked?",
+    EMPLOY = "Employed?",
+    DEMBELIEF = "Democratic?",
+    ACCEPTED = "Accepted?"
+  )
   rows <- lapply(outcomes, function(v) {
     x <- data[[v]]
     cdf <- data$CDF == 1
@@ -37,9 +42,15 @@ format_tab_2 <- function(object) {
   show$`Mean | RUF` <- sprintf("%.2f", object$`Mean | RUF`)
   show$Difference <- sprintf("%.2f<br/>(%.2f)", object$Difference, abs(object$t))
   show$t <- NULL
-  jcr_html_table(
+  html <- knitr::kable(
     show,
-    "Table 2. Measures of Reintegration",
-    "CDF = Civil Defense Forces; RUF = Revolutionary United Front. T-statistics in parentheses."
+    format = "html",
+    escape = FALSE,
+    caption = "Table 2. Measures of Reintegration",
+    row.names = FALSE
+  )
+  paste0(
+    html,
+    "<p><em>CDF = Civil Defense Forces; RUF = Revolutionary United Front. T-statistics in parentheses.</em></p>"
   )
 }

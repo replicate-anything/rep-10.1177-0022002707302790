@@ -3,20 +3,28 @@
 # Study repo: https://github.com/replicate-anything/rep-10.1177-0022002707302790
 
 make_tab_3 <- function(data) {
-  vars <- jcr_outcomes()
+  vars <- c("DELINKED", "EMPLOY", "DEMBELIEF", "ACCEPTED")
   mat <- stats::cor(data[vars], use = "pairwise.complete.obs")
   alpha <- psych::alpha(data[vars], warnings = FALSE)$total$raw_alpha
   list(cor = mat, alpha = alpha)
 }
 
 format_tab_3 <- function(object) {
-  labs <- unname(jcr_outcome_labels()[colnames(object$cor)])
+  labels <- c("Delinked?", "Employed?", "Democratic?", "Accepted?")
   tab <- as.data.frame(round(object$cor, 2), stringsAsFactors = FALSE)
-  names(tab) <- labs
-  tab <- cbind(Variable = labs, tab, stringsAsFactors = FALSE)
-  jcr_html_table(
+  names(tab) <- labels
+  tab <- cbind(Variable = labels, tab, stringsAsFactors = FALSE)
+  html <- knitr::kable(
     tab,
-    "Table 3. Correlation Matrix of Measures of Reintegration",
-    sprintf("Pairwise correlations. Cronbach's alpha = %.2f.", object$alpha)
+    format = "html",
+    escape = FALSE,
+    caption = "Table 3. Correlation Matrix of Measures of Reintegration",
+    row.names = FALSE
+  )
+  paste0(
+    html,
+    "<p><em>",
+    sprintf("Pairwise correlations. Cronbach's alpha = %.2f.", object$alpha),
+    "</em></p>"
   )
 }

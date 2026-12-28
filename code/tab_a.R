@@ -44,9 +44,15 @@ format_tab_a <- function(object) {
   show$SD <- sprintf("%.2f", object$SD)
   show$Min <- sprintf("%.2f", object$Min)
   show$Max <- sprintf("%.2f", object$Max)
-  jcr_html_table(
+  html <- knitr::kable(
     show,
-    "Appendix. Summary Statistics (Independent Variables)",
-    "DDR = disarmament, demobilization, and reintegration."
+    format = "html",
+    escape = FALSE,
+    caption = "Appendix. Summary Statistics (Independent Variables)",
+    row.names = FALSE
+  )
+  paste0(
+    html,
+    "<p><em>DDR = disarmament, demobilization, and reintegration.</em></p>"
   )
 }

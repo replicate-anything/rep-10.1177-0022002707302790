@@ -14,7 +14,13 @@ jcr_model_stat <- function(model, term, statistic) {
 }
 
 jcr_tab2_stat <- function(object, variable, statistic) {
-  row <- object[object$Variable == unname(jcr_outcome_labels()[[variable]]), , drop = FALSE]
+  labels <- c(
+    DELINKED = "Delinked?",
+    EMPLOY = "Employed?",
+    DEMBELIEF = "Democratic?",
+    ACCEPTED = "Accepted?"
+  )
+  row <- object[object$Variable == unname(labels[[variable]]), , drop = FALSE]
   if (!nrow(row)) {
     stop("Unknown Table 2 variable: ", variable, call. = FALSE)
   }

@@ -5,6 +5,8 @@
 # truncated names in the original do-file.
 # Study repo: https://github.com/replicate-anything/rep-10.1177-0022002707302790
 
+source("code/helpers.R")
+
 make_analysis_data <- function(data) {
   d <- jcr_plain_df(data)
 
