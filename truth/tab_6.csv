@@ -1,0 +1,7 @@
+claim_id,column,term,statistic,value_published,digits,tolerance,source
+t6_c1_n,1,GO_DDR,nobs,899,0,0,JCR 2007 Table 6 col 1
+t6_c1_ddr,1,GO_DDR,me,-0.003,3,0.0015,JCR 2007 Table 6 col 1
+t6_c1_dxddr,1,GO_DDR_x_DISTRUST,me,-0.110,3,0.002,JCR 2007 Table 6 col 1
+t6_c2_ddr,2,GO_DDR,me,0.066,3,0.002,JCR 2007 Table 6 col 2
+t6_c2_dissx,2,GO_DDR_x_DISSATISFIED,me,-0.180,3,0.003,JCR 2007 Table 6 col 2
+t6_c6_ddr,6,COMPLETE_DDR,me,-0.088,3,0.002,JCR 2007 Table 6 col 6

@@ -1,0 +1,8 @@
+claim_id,row,col,statistic,value_published,digits,tolerance,source
+t3_de_emp,DELINKED,EMPLOY,corr,-0.02,2,0.005,JCR 2007 Table 3
+t3_de_dem,DELINKED,DEMBELIEF,corr,-0.02,2,0.005,JCR 2007 Table 3
+t3_de_acc,DELINKED,ACCEPTED,corr,0.06,2,0.005,JCR 2007 Table 3
+t3_emp_dem,EMPLOY,DEMBELIEF,corr,0.06,2,0.005,JCR 2007 Table 3
+t3_emp_acc,EMPLOY,ACCEPTED,corr,0.07,2,0.005,JCR 2007 Table 3
+t3_dem_acc,DEMBELIEF,ACCEPTED,corr,0.02,2,0.005,JCR 2007 Table 3
+t3_alpha,scale,alpha,alpha,0.08,2,0.005,JCR 2007 text p.543

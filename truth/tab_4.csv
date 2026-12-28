@@ -1,0 +1,12 @@
+claim_id,column,term,statistic,value_published,digits,tolerance,source
+t4_c1_n,1,DISTRUST,nobs,900,0,0,JCR 2007 Table 4 col 1
+t4_c1_distrust,1,DISTRUST,me,-0.030,3,0.0015,JCR 2007 Table 4 col 1
+t4_c1_cdf,1,CDF,me,0.068,3,0.003,JCR 2007 Table 4 col 1
+t4_c2_n,2,DISTRUST,nobs,924,0,0,JCR 2007 Table 4 col 2
+t4_c2_distrust,2,DISTRUST,me,-0.020,3,0.0015,JCR 2007 Table 4 col 2
+t4_c2_diss,2,DISSATISFIED,me,-0.044,3,0.002,JCR 2007 Table 4 col 2
+t4_c3_n,3,DISTRUST,nobs,903,0,0,JCR 2007 Table 4 col 3
+t4_c3_distrust,3,DISTRUST,me,-0.157,3,0.0015,JCR 2007 Table 4 col 3
+t4_c4_n,4,DISTRUST,nobs,913,0,0,JCR 2007 Table 4 col 4
+t4_c4_distrust,4,DISTRUST,me,-0.014,3,0.0015,JCR 2007 Table 4 col 4
+t4_c4_cdf,4,CDF,me,0.082,3,0.003,JCR 2007 Table 4 col 4

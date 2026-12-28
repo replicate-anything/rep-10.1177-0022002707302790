@@ -1,0 +1,17 @@
+claim_id,variable,statistic,value_published,digits,tolerance,source
+ta_distrust_n,DISTRUST,n,976,0,0,JCR 2007 Appendix
+ta_distrust_mean,DISTRUST,mean,0.19,2,0.005,JCR 2007 Appendix
+ta_age_n,age,n,1039,0,0,JCR 2007 Appendix
+ta_age_mean,age,mean,31,0,0.5,JCR 2007 Appendix
+ta_male_mean,gender,mean,0.89,2,0.005,JCR 2007 Appendix
+ta_abusive_n,ABUSIVE,n,1024,0,0,JCR 2007 Appendix
+ta_abusive_mean,ABUSIVE,mean,0.20,2,0.015,JCR 2007 Appendix
+ta_abusive_sd,ABUSIVE,sd,0.21,2,0.01,JCR 2007 Appendix
+ta_wealth_mean,DIST_WEALTH,mean,0.28,2,0.005,JCR 2007 Appendix
+ta_wealth_sd,DIST_WEALTH,sd,0.32,2,0.01,JCR 2007 Appendix
+ta_suffer_mean,SUFFERING,mean,0.20,2,0.01,JCR 2007 Appendix
+ta_suffer_sd,SUFFERING,sd,0.12,2,0.01,JCR 2007 Appendix
+ta_goddr_mean,GO_DDR,mean,0.87,2,0.005,JCR 2007 Appendix
+ta_complete_mean,COMPLETE_DDR,mean,0.46,2,0.005,JCR 2007 Appendix
+ta_per_mean,PER_DEMOB,mean,0.87,2,0.005,JCR 2007 Appendix
+ta_educate_mean,EDUCATE,mean,1.08,2,0.015,JCR 2007 Appendix

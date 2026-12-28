@@ -1,0 +1,7 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+outputs/staging/
+outputs/check_and_bake_toc.json
+*.log

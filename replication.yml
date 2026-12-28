@@ -1,0 +1,235 @@
+paper:
+  doi: https://doi.org/10.1177/0022002707302790
+  article_url: https://journals.sagepub.com/doi/10.1177/0022002707302790
+  title: "Demobilization and Reintegration"
+  journal: Journal of Conflict Resolution
+  year: 2007
+  author: "Humphreys, Macartan and Weinstein, Jeremy M."
+  source_repository:
+    - https://macartan.github.io/code/jcr2007/
+    - http://www.columbia.edu/~mh2245/papers1/jcr2007
+  study_folder: rep-10.1177-0022002707302790
+  abstract: >
+    Individual-level analysis of demobilization and reintegration among 1,043
+    ex-combatants in Sierra Leone. R translation of the authors' Stata
+    replication materials.
+  dependencies:
+    - haven
+    - psych
+    - sandwich
+    - MatchIt
+    - knitr
+
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+
+collections:
+  - IPI
+
+repo: replicate-anything/rep-10.1177-0022002707302790
+
+languages:
+  - r
+
+sidebar:
+  - Tables
+  - Appendix
+  - Steps
+
+steps:
+  - id: analysis_data
+    type: transform
+    label: Analysis dataset
+    description: Recode outcomes, treatments, and covariates from JCRDATA.dta
+    inputs:
+      - data/JCRDATA.dta
+    outputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/analysis_data.R
+    dependencies:
+      - haven
+      - psych
+
+  - id: tab_2
+    type: table
+    family: Tables
+    label: Table 2
+    description: Measures of reintegration
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_2.R
+    format: format_tab_2
+    outputs:
+      - outputs/tab_2.html
+    dependencies:
+      - knitr
+
+  - id: tab_2_format
+    type: format
+    parent: tab_2
+    code: code/tab_2.R
+
+  - id: tab_3
+    type: table
+    family: Tables
+    label: Table 3
+    description: Correlation matrix of measures of reintegration
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_3.R
+    format: format_tab_3
+    outputs:
+      - outputs/tab_3.html
+    dependencies:
+      - psych
+      - knitr
+
+  - id: tab_3_format
+    type: format
+    parent: tab_3
+    code: code/tab_3.R
+
+  - id: tab_4
+    type: table
+    family: Tables
+    label: Table 4
+    description: Nonprogram determinants of reintegration success
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_4.R
+    format: format_tab_4
+    outputs:
+      - outputs/tab_4.html
+    dependencies:
+      - sandwich
+      - knitr
+
+  - id: tab_4_format
+    type: format
+    parent: tab_4
+    code: code/tab_4.R
+
+  - id: tab_5
+    type: table
+    family: Tables
+    label: Table 5
+    description: Impact of DDR program on reintegration
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_5.R
+    format: format_tab_5
+    outputs:
+      - outputs/tab_5.html
+    dependencies:
+      - sandwich
+      - knitr
+
+  - id: tab_5_format
+    type: format
+    parent: tab_5
+    code: code/tab_5.R
+
+  - id: tab_6
+    type: table
+    family: Tables
+    label: Table 6
+    description: Impact of DDR program on reintegration by type
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_6.R
+    format: format_tab_6
+    outputs:
+      - outputs/tab_6.html
+    dependencies:
+      - sandwich
+      - knitr
+
+  - id: tab_6_format
+    type: format
+    parent: tab_6
+    code: code/tab_6.R
+
+  - id: tab_7
+    type: table
+    family: Tables
+    label: Table 7
+    description: Spillover effects
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_7.R
+    format: format_tab_7
+    outputs:
+      - outputs/tab_7.html
+    dependencies:
+      - sandwich
+      - knitr
+
+  - id: tab_7_format
+    type: format
+    parent: tab_7
+    code: code/tab_7.R
+
+  - id: tab_8
+    type: table
+    family: Tables
+    label: Table 8
+    description: Selection into the DDR program
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_8.R
+    format: format_tab_8
+    outputs:
+      - outputs/tab_8.html
+    dependencies:
+      - MatchIt
+      - knitr
+
+  - id: tab_8_format
+    type: format
+    parent: tab_8
+    code: code/tab_8.R
+
+  - id: tab_a
+    type: table
+    family: Appendix
+    label: Appendix
+    description: Summary statistics for independent variables
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_a.R
+    format: format_tab_a
+    outputs:
+      - outputs/tab_a.html
+    dependencies:
+      - knitr
+
+  - id: tab_a_format
+    type: format
+    parent: tab_a
+    code: code/tab_a.R

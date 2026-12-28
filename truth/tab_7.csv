@@ -1,0 +1,9 @@
+claim_id,column,term,statistic,value_published,digits,tolerance,source
+t7_c1_n,1,GO_DDR,nobs,899,0,0,JCR 2007 Table 7 col 1
+t7_c1_ddr,1,GO_DDR,me,-0.029,3,0.0015,JCR 2007 Table 7 col 1
+t7_c1_spill,1,PER_DEMOB,me,-0.068,3,0.0015,JCR 2007 Table 7 col 1
+t7_c2_spill,2,PER_DEMOB,me,0.131,3,0.002,JCR 2007 Table 7 col 2
+t7_c4_spill,4,PER_DEMOB,me,0.062,3,0.0015,JCR 2007 Table 7 col 4
+t7_c4_n,4,GO_DDR,nobs,911,0,0,JCR 2007 Table 7 col 4
+t7_c5_ddr,5,GO_DDR,me,-0.016,3,0.002,JCR 2007 Table 7 col 5
+t7_c8_spill,8,PER_DEMOB,me,0.054,3,0.002,JCR 2007 Table 7 col 8

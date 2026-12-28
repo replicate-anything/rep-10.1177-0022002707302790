@@ -1,0 +1,11 @@
+claim_id,column,term,statistic,value_published,digits,tolerance,source
+t5_c1_n,1,GO_DDR,nobs,899,0,0,JCR 2007 Table 5 col 1
+t5_c1_ddr,1,GO_DDR,me,-0.038,3,0.0015,JCR 2007 Table 5 col 1
+t5_c2_ddr,2,GO_DDR,me,0.024,3,0.0015,JCR 2007 Table 5 col 2
+t5_c3_ddr,3,GO_DDR,me,-0.050,3,0.0015,JCR 2007 Table 5 col 3
+t5_c4_ddr,4,GO_DDR,me,-0.008,3,0.0015,JCR 2007 Table 5 col 4
+t5_c5_n,5,COMPLETE_DDR,nobs,900,0,0,JCR 2007 Table 5 col 5
+t5_c5_ddr,5,COMPLETE_DDR,me,-0.011,3,0.0015,JCR 2007 Table 5 col 5
+t5_c6_ddr,6,COMPLETE_DDR,me,-0.095,3,0.0015,JCR 2007 Table 5 col 6
+t5_c7_ddr,7,COMPLETE_DDR,me,-0.017,3,0.0015,JCR 2007 Table 5 col 7
+t5_c8_ddr,8,COMPLETE_DDR,me,-0.003,3,0.002,JCR 2007 Table 5 col 8
