@@ -7,7 +7,6 @@ paper:
   author: "Humphreys, Macartan and Weinstein, Jeremy M."
   source_repository:
     - https://macartan.github.io/code/jcr2007/
-    - http://www.columbia.edu/~mh2245/papers1/jcr2007
   study_folder: rep-10.1177-0022002707302790
   abstract: >
     Individual-level analysis of demobilization and reintegration among 1,043
@@ -25,7 +24,7 @@ maintainer:
   email: macartan.humphreys@wzb.eu
 
 collections:
-  - IPI
+  - M
 
 repo: replicate-anything/rep-10.1177-0022002707302790
 
