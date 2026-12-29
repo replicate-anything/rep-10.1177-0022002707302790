@@ -9,10 +9,22 @@ jcr_num <- function(x) {
 
 jcr_plain_df <- function(data) {
   out <- as.data.frame(data, stringsAsFactors = FALSE)
-  for (nm in names(out)) {
-    if (inherits(out[[nm]], "haven_labelled") || is.numeric(out[[nm]])) {
-      out[[nm]] <- jcr_num(out[[nm]])
-    }
+  labelled <- c(
+    "Faction_00", "Faction_99", "Faction_98", "Faction_97", "Faction_96",
+    "Faction_92", "Join_91", "P_Complain_local", "P_Complain_Freetown",
+    "P_Complain_Trad", "P_Complain_Faction", "P_Complain_NGOs", "P_Complain_Elections",
+    "P_Complain_Peaceful", "P_Complain_Internat", "P_Complain_Fight", "Free_time",
+    "Start_Business", "r_job_now", "Prob_Acc_Fam_Today", "Prob_Acc_Neighb_Today",
+    "Renege_Gov", "Renege_SLA", "Renege_RUF", "Renege_AFRC", "Renege_CDF",
+    "Renege_WSB", "Renege_People", "Renege_Other", "Lome_Renege", "Lome_Worst",
+    "Tribe1", "r_education", "walls", "rank_2", "Food_regular", "Food_whenever",
+    "trouble_steal_civ", "trouble_rape_civ", "trouble_amputate_civ", "Food_forced",
+    "Prot_Civ", "Edu_Civ", "SF_Rand", "RESPLOC_L2", "Faction_Rand",
+    "SURV_LOC_L1", "SURV_LOC_L2", "Enter_DDR", "DDR_Completed",
+    "gender", "reason_abducted", "reason_support"
+  )
+  for (nm in labelled) {
+    out[[nm]] <- jcr_num(out[[nm]])
   }
   out
 }
