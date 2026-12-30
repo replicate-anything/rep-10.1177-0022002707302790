@@ -1,7 +1,7 @@
-claim_id,treat,outcome,method,statistic,value_published,digits,tolerance,source
-t8_enter_delink_a,GO_DDR,DELINKED,psm,att,-0.09,2,0.015,JCR 2007 Table 8 Entered / Delinked / A
-t8_enter_delink_b,GO_DDR,DELINKED,mahal,att,-0.04,2,0.015,JCR 2007 Table 8 Entered / Delinked / B
-t8_enter_dem_b,GO_DDR,DEMBELIEF,mahal,att,0.03,2,0.015,JCR 2007 Table 8 Entered / Democratic / B
-t8_enter_acc_b,GO_DDR,ACCEPTED,mahal,att,-0.05,2,0.015,JCR 2007 Table 8 Entered / Accepted / B
-t8_comp_delink_b,COMPLETE_DDR,DELINKED,mahal,att,-0.05,2,0.015,JCR 2007 Table 8 Completed / Delinked / B
-t8_comp_emp_b,COMPLETE_DDR,EMPLOY,mahal,att,-0.10,2,0.015,JCR 2007 Table 8 Completed / Employed / B
+claim_id,treat,outcome,method,statistic,value_published,digits,tolerance,source,html_row,html_col,html_outcome,html_method
+t8_enter_delink_a,GO_DDR,DELINKED,psm,att,-0.09,2,0.015,JCR 2007 Table 8 Entered / Delinked / A,Entered DDR,ATT,Delinked?,A: propensity
+t8_enter_delink_b,GO_DDR,DELINKED,mahal,att,-0.04,2,0.015,JCR 2007 Table 8 Entered / Delinked / B,Entered DDR,ATT,Delinked?,B: Mahalanobis
+t8_enter_dem_b,GO_DDR,DEMBELIEF,mahal,att,0.03,2,0.015,JCR 2007 Table 8 Entered / Democratic / B,Entered DDR,ATT,Democratic?,B: Mahalanobis
+t8_enter_acc_b,GO_DDR,ACCEPTED,mahal,att,-0.05,2,0.015,JCR 2007 Table 8 Entered / Accepted / B,Entered DDR,ATT,Accepted?,B: Mahalanobis
+t8_comp_delink_b,COMPLETE_DDR,DELINKED,mahal,att,-0.05,2,0.015,JCR 2007 Table 8 Completed / Delinked / B,Completed DDR,ATT,Delinked?,B: Mahalanobis
+t8_comp_emp_b,COMPLETE_DDR,EMPLOY,mahal,att,-0.10,2,0.015,JCR 2007 Table 8 Completed / Employed / B,Completed DDR,ATT,Employed?,B: Mahalanobis
