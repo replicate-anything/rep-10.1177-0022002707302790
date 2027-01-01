@@ -109,26 +109,61 @@ format_tab_6 <- function(object) {
     "DISSATISFIED", "GO_DDR_x_DISSATISFIED", "COMPLETE_DDR_x_DISSATISFIED",
     other_controls
   )
-  cols <- lapply(object, function(m) {
-    cells <- vapply(coef_order, function(term) {
-      if (!term %in% names(m$me) || !is.finite(m$me[[term]])) {
-        return("")
+  outcomes <- c("Delinked?", "Employed?", "Democratic?", "Accepted?")
+  header_cell <- function(label, span = 1L) {
+    sprintf(
+      "<th colspan=\"%s\" style=\"text-align:center;\">%s</th>",
+      span,
+      label
+    )
+  }
+  body_row <- function(label, vals) {
+    paste0(
+      "<tr>",
+      "<td style=\"text-align:left;\">", label, "</td>",
+      paste0("<td style=\"text-align:center;\">", vals, "</td>", collapse = ""),
+      "</tr>"
+    )
+  }
+  cell_for <- function(m, term) {
+    if (!term %in% names(m$me) || !is.finite(m$me[[term]])) {
+      return("")
+    }
+    sprintf("%.3f<br/>[%.2f]", m$me[[term]], abs(m$z[[term]]))
+  }
+  row_labels <- c(coef_order, "Observations", "Pseudo R2")
+  rows <- vapply(row_labels, function(lab) {
+    vals <- vapply(object, function(m) {
+      if (identical(lab, "Observations")) {
+        return(as.character(m$n))
       }
-      sprintf("%.3f<br/>[%.2f]", m$me[[term]], abs(m$z[[term]]))
+      if (identical(lab, "Pseudo R2")) {
+        return(sprintf("%.2f", m$pseudo_r2))
+      }
+      cell_for(m, lab)
     }, character(1))
-    c(cells, as.character(m$n), sprintf("%.2f", m$pseudo_r2))
-  })
-  tab <- as.data.frame(cols, stringsAsFactors = FALSE)
-  names(tab) <- vapply(object, function(m) m$label, character(1))
-  rownames(tab) <- c(coef_order, "Observations", "Pseudo R2")
-  html <- knitr::kable(
-    tab,
-    format = "html",
-    escape = FALSE,
-    caption = "Table 6. Impact of DDR Program on Reintegration by Type"
-  )
-  paste0(
-    html,
+    body_row(lab, vals)
+  }, character(1))
+  html <- paste0(
+    "<table>",
+    "<caption>Table 6. Impact of DDR Program on Reintegration by Type</caption>",
+    "<thead>",
+    "<tr>",
+    header_cell("Program Variable"),
+    header_cell("Enter DDR", 4L),
+    header_cell("Completed DDR", 4L),
+    "</tr>",
+    "<tr>",
+    header_cell("Dependent Variable"),
+    paste0(vapply(c(outcomes, outcomes), header_cell, character(1)), collapse = ""),
+    "</tr>",
+    "<tr>",
+    header_cell(""),
+    paste0(vapply(seq_len(8L), function(i) header_cell(paste0("(", i, ")")), character(1)), collapse = ""),
+    "</tr>",
+    "</thead><tbody>",
+    paste0(rows, collapse = ""),
+    "</tbody></table>",
     "<p><em>",
     paste(
       "Marginal effects at mean values from probit models.",
@@ -136,4 +171,5 @@ format_tab_6 <- function(object) {
     ),
     "</em></p>"
   )
+  html
 }

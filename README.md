@@ -54,6 +54,8 @@ The posted analysis file does not contain every name used in `JCRREP.do`. The R 
 
 The survey microdata were posted by the authors as public replication materials. This repo ships the analysis file only.
 
+Explained and unexplained deviations are recorded in `notes/mismatches.md`.
+
 ## Tests
 
 ```r
